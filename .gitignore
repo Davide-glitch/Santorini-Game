@@ -1,0 +1,7 @@
+*.exe
+*.o
+.DS_Store
+Thumbs.db
+
+# Program built by the gcc command in the README
+Santorini Board Game/santorini

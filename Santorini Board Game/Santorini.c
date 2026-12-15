@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdbool.h>
+#include <stdlib.h>
 
 #define MAX_LEVEL 3
 
@@ -236,10 +237,10 @@ bool build(Square map[5][5], Player *player, int workerNum, int x, int y) {
     // Increase the level of the square
     map[x][y].level++;
 
-    // If the new level is 4, replace it with a dome
-    if (map[x][y].level == MAX_LEVEL) {
+    // Building on a finished third level places a dome instead of a fourth level
+    if (map[x][y].level > MAX_LEVEL) {
         map[x][y].isDome = true;
-        map[x][y].level = 0; // Reset level to 0 as the dome is now placed
+        map[x][y].level = MAX_LEVEL; // the dome sits on top of level 3
     }
 
     return true;
